@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Work it! - Find Your Dream Job</title>
+ <link rel="stylesheet" href="home-style.css">
+ <link rel="stylesheet" href="theme-system.css">
+  <link rel="stylesheet" href="navbar-transparent.css">  
+</head>
+<body>
+ <!-- Navbar -->
+ <nav class="navbar">
+ <div class="logo">Workit!</div>
+ <div class="nav-links">
+ <a href="profile.html">Profile</a>
+ <!-- <a href="#posts">Posts</a> -->
+ <button class="signin-btn" onclick="openRegisterPopup()">Sign in</button>
+ </div>
+ </nav>
+ <!-- Hero Section -->
+ <section class="hero">
+ <div class="hero-content">
+ <h1>Work it!</h1>
+ <p>A platform that makes sure you find what you work for.</p>
+ </div>
+ </section>
+ <!-- Frequent Job Posts Section -->
+ <section class="frequent-jobs">
+ <h2>Frequent job posts</h2>
+ <div class="job-grid">
+ <!-- Job Card 1 -->
+ <div class="job-card">
+ <h3>Senior Frontend Developer</h3>
+ <p class="company">Tech Solutions Inc.</p>
+ <p class="location">📍 New York, NY</p>
+ <p class="description">Looking for an experienced React developer to join our 
+dynamic team...</p>
+ <button class="apply-btn">Apply Now</button>
+ </div>
+ <!-- Job Card 2 -->
+ <div class="job-card">
+ <h3>UX/UI Designer</h3>
+ <p class="company">Creative Studio</p>
+ <p class="location">📍 San Francisco, CA</p>
+
+ <p class="description">Seeking a creative designer with passion for user-centered 
+design...</p>
+ <button class="apply-btn">Apply Now</button>
+ </div>
+ <!-- Job Card 3 -->
+ <div class="job-card">
+ <h3>Backend Engineer</h3>
+ <p class="company">DataFlow Systems</p>
+ <p class="location">📍 Austin, TX</p>
+ <p class="description">Join our team to build scalable backend solutions using 
+Node.js...</p>
+ <button class="apply-btn">Apply Now</button>
+ </div>
+ <!-- Job Card 4 -->
+ <div class="job-card">
+ <h3>Product Manager</h3>
+ <p class="company">Innovation Labs</p>
+ <p class="location">📍 Boston, MA</p>
+ <p class="description">Lead product strategy and roadmap for our cutting-edge 
+platform...</p>
+ <button class="apply-btn">Apply Now</button>
+ </div>
+ <!-- Job Card 5 -->
+ <div class="job-card">
+ <h3>Data Scientist</h3>
+ <p class="company">Analytics Pro</p>
+ <p class="location">📍 Seattle, WA</p>
+ <p class="description">Analyze complex datasets and build predictive models...</p>
+ <button class="apply-btn">Apply Now</button>
+ </div>
+ <!-- Job Card 6 -->
+ <div class="job-card">
+ <h3>DevOps Engineer</h3>
+ <p class="company">Cloud Solutions</p>
+ <p class="location">📍 Chicago, IL</p>
+ <p class="description">Manage CI/CD pipelines and cloud infrastructure...</p>
+ <button class="apply-btn">Apply Now</button>
+ </div>
+ </div>
+ </section>
+ <!-- POPUP MODAL OVERLAY -->
+ <div id="registerPopup" class="register-popup-overlay">
+
+ <div class="register-popup-container">
+ <button class="close-popup-btn" onclick="closeRegisterPopup()">&times;</button>
+ <iframe id="registerIframe" src="" frameborder="0"></iframe>
+ </div>
+ </div>
+ <script>
+ // Open auth-card.html as popup (CARD ONLY)
+ function openRegisterPopup() {
+ const popup = document.getElementById('registerPopup');
+ const iframe = document.getElementById('registerIframe');
+ 
+ iframe.src = 'auth-card.html';
+ popup.style.display = 'flex';
+ document.body.style.overflow = 'hidden';
+ }
+ // Close popup
+ function closeRegisterPopup() {
+ const popup = document.getElementById('registerPopup');
+ const iframe = document.getElementById('registerIframe');
+ 
+ popup.style.display = 'none';
+ iframe.src = '';
+ document.body.style.overflow = 'auto';
+ }
+ // Close when clicking outside
+ document.getElementById('registerPopup').addEventListener('click', function(e) {
+ if (e.target.id === 'registerPopup') {
+ closeRegisterPopup();
+ }
+ });
+ // Close with Escape key
+ document.addEventListener('keydown', function(e) {
+ if (e.key === 'Escape') {
+ closeRegisterPopup();
+ }
+ });
+ // Listen for login success from Register.html
+ window.addEventListener('message', function(event) {
+ if (event.data.type === 'loginSuccess') {
+ const user = event.data.user;
+ closeRegisterPopup();
+ 
+
+ // Update navbar
+ const navLinks = document.querySelector('.nav-links');
+ navLinks.innerHTML = `
+ <a href="profile.html">Profile</a>
+ 
+ <span style="color: #fff; font-weight: 600; text-shadow: 1px 1px 2px rgba(0, 0, 0, 
+0.3);">Welcome, ${user.fullName}</span>
+ <button class="signin-btn" onclick="logoutUser()">Logout</button>
+ `;
+ }
+ });
+ function logoutUser() {
+ localStorage.removeItem('token');
+ localStorage.removeItem('user');
+ window.location.reload();
+ }
+ // Check if already logged in
+ window.addEventListener('load', function() {
+ const token = localStorage.getItem('token');
+ const user = localStorage.getItem('user');
+ 
+ if (token && user) {
+ const userData = JSON.parse(user);
+ const navLinks = document.querySelector('.nav-links');
+ navLinks.innerHTML = `
+ <a href="profile.html">Profile</a>
+ <span style="color: #fff; font-weight: 600; text-shadow: 1px 1px 2px rgba(0, 0, 0, 
+0.3);">Welcome, ${userData.fullName}</span>
+ <button class="signin-btn" onclick="logoutUser()">Logout</button>
+ `;
+ }
+ });
+ </script>
+ <script src="theme-toggle.js"></script>
+ <script src="navbar-transparent.js"></script> 
+</body>
+</html>

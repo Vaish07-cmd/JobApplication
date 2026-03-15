@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications - Work it!</title>
+    <link rel="stylesheet" href="my-applications-style.css">
+    <link rel="stylesheet" href="theme-system.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="hamburger-btn" onclick="toggleSidebar()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">Workit!</div>
+        </div>
+        <div class="nav-right">
+            <button class="signin-btn" onclick="logoutUser()">Sign out</button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <div id="sidebar" class="sidebar">
+        <button class="close-sidebar" onclick="toggleSidebar()">&times;</button>
+        <div class="sidebar-header">
+            <div class="logo">Workit!</div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link">
+                <span class="icon">📊</span>
+                Dashboard
+            </a>
+            <a href="apply-job.html" class="sidebar-link">
+                <span class="icon">💼</span>
+                Apply Job
+            </a>
+            <a href="apply-internship.html" class="sidebar-link">
+                <span class="icon">🎓</span>
+                Apply Internship
+            </a>
+            <a href="my-applications.html" class="sidebar-link active">
+                <span class="icon">📋</span>
+                My Applications
+            </a>
+            <a href="posts.html" class="sidebar-link">
+                <span class="icon">📝</span>
+                Posts
+            </a>
+            <a href="update-resume.html" class="sidebar-link">
+                <span class="icon">📄</span>
+                Update Resume
+            </a>
+            <a href="profile.html" class="sidebar-link">
+                <span class="icon">👤</span>
+                Profile
+            </a>
+        </nav>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="content-header">
+            <div>
+                <h1>My Applications</h1>
+                <p class="subtitle">Track your job and internship applications</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-chip">
+                    <span class="stat-icon">📊</span>
+                    <div>
+                        <div class="stat-label">Total Applied</div>
+                        <div class="stat-value" id="totalApplications">0</div>
+                    </div>
+                </div>
+                <div class="stat-chip">
+                    <span class="stat-icon">⏳</span>
+                    <div>
+                        <div class="stat-label">In Progress</div>
+                        <div class="stat-value" id="inProgressApplications">0</div>
+                    </div>
+                </div>
+                <div class="stat-chip success">
+                    <span class="stat-icon">✅</span>
+                    <div>
+                        <div class="stat-label">Shortlisted</div>
+                        <div class="stat-value" id="shortlistedApplications">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterByStatus('all')">
+                    All (<span id="countAll">0</span>)
+                </button>
+                <button class="filter-tab" onclick="filterByStatus('new')">
+                    Applied (<span id="countNew">0</span>)
+                </button>
+                <button class="filter-tab" onclick="filterByStatus('reviewed')">
+                    Reviewed (<span id="countReviewed">0</span>)
+                </button>
+                <button class="filter-tab" onclick="filterByStatus('shortlisted')">
+                    Shortlisted (<span id="countShortlisted">0</span>)
+                </button>
+                <button class="filter-tab" onclick="filterByStatus('interview')">
+                    Interview (<span id="countInterview">0</span>)
+                </button>
+                <button class="filter-tab" onclick="filterByStatus('rejected')">
+                    Rejected (<span id="countRejected">0</span>)
+                </button>
+            </div>
+
+            <div class="filter-controls">
+                <select id="typeFilter" onchange="filterByType()">
+                    <option value="all">All Types</option>
+                    <option value="job">Jobs Only</option>
+                    <option value="internship">Internships Only</option>
+                </select>
+                <input type="search" id="searchApplication" placeholder="Search by company or position..." oninput="searchApplications()">
+            </div>
+        </div>
+
+        <!-- Applications Grid -->
+        <div class="applications-container" id="applicationsContainer">
+            <!-- Applications will be loaded dynamically -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-icon">📭</div>
+            <h2>No applications yet</h2>
+            <p>Start applying to jobs and internships to see them here!</p>
+            <div class="empty-actions">
+                <button class="btn-primary" onclick="window.location.href='apply-job.html'">
+                    💼 Apply for Jobs
+                </button>
+                <button class="btn-secondary" onclick="window.location.href='apply-internship.html'">
+                    🎓 Apply for Internships
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Detail Modal -->
+    <div id="applicationModal" class="modal">
+        <div class="modal-content large">
+            <span class="close-modal" onclick="closeApplicationModal()">&times;</span>
+            
+            <div class="modal-header">
+                <div class="company-info">
+                    <img id="modalCompanyLogo" src="https://via.placeholder.com/80?text=Logo" alt="Company Logo" class="company-logo">
+                    <div>
+                        <h2 id="modalPosition">Position Title</h2>
+                        <p class="modal-company" id="modalCompany">Company Name</p>
+                        <div class="modal-meta">
+                            <span id="modalType">Job</span>
+                            <span>•</span>
+                            <span id="modalLocation">Location</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="status-badge" id="modalStatusBadge">Applied</div>
+            </div>
+
+            <div class="modal-body">
+                <!-- Application Timeline -->
+                <div class="detail-section">
+                    <h3>📅 Application Timeline</h3>
+                    <div class="timeline" id="applicationTimeline">
+                        <!-- Timeline will be generated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Job Details -->
+                <div class="detail-section">
+                    <h3>💼 Position Details</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Position:</span>
+                            <span class="detail-value" id="detailPosition">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Company:</span>
+                            <span class="detail-value" id="detailCompany">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Location:</span>
+                            <span class="detail-value" id="detailLocation">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Type:</span>
+                            <span class="detail-value" id="detailType">-</span>
+                        </div>
+                        <div class="detail-item full-width">
+                            <span class="detail-label">Job Description:</span>
+                            <p class="detail-description" id="detailDescription">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Your Application -->
+                <div class="detail-section">
+                    <h3>📝 Your Application</h3>
+                    <div class="application-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Applied Date:</span>
+                            <span class="detail-value" id="detailAppliedDate">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Resume Submitted:</span>
+                            <span class="detail-value" id="detailResume">-</span>
+                        </div>
+                        <div class="detail-item full-width">
+                            <span class="detail-label">Your Cover Letter:</span>
+                            <div class="cover-letter-box" id="detailCoverLetter">
+                                No cover letter provided
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Updates / Messages from Employer -->
+                <div class="detail-section" id="statusUpdatesSection" style="display: none;">
+                    <h3>💬 Messages from Employer</h3>
+                    <div class="messages-box" id="employerMessages">
+                        <div class="message-item">
+                            <div class="message-header">
+                                <span class="message-status">Status Update</span>
+                                <span class="message-date">Feb 8, 2025</span>
+                            </div>
+                            <div class="message-content">
+                                Your application has been reviewed and you've been shortlisted!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="detail-section">
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="viewJobPosting()">
+                            <span>👁️</span> View Job Posting
+                        </button>
+                        <button class="btn-secondary" onclick="contactEmployer()">
+                            <span>✉️</span> Contact Employer
+                        </button>
+                        <button class="btn-danger" onclick="withdrawApplication()">
+                            <span>❌</span> Withdraw Application
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-close" onclick="closeApplicationModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toastMessage">Action completed successfully!</span>
+    </div>
+
+    <script src="my-applications-script.js"></script>
+    <script src="theme-toggle.js"></script>
+</body>
+</html>

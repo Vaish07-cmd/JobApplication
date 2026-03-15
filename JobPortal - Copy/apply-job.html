@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply Job - Work it!</title>
+    <link rel="stylesheet" href="apply-style.css">
+    <link rel="stylesheet" href="theme-system.css">
+    <!-- <script src="shared-jobs-manager.js"></script> -->
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="hamburger-btn" onclick="toggleSidebar()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">Workit!</div>
+        </div>
+        <div class="nav-right">
+            <a href="#posts" class="nav-link">Posts</a>
+            <button class="signin-btn" onclick="logoutUser()">Sign out</button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <div id="sidebar" class="sidebar">
+        <button class="close-sidebar" onclick="toggleSidebar()">&times;</button>
+        <div class="sidebar-header">
+            <div class="logo">Workit!</div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link">
+                <span class="icon">📊</span>
+                Dashboard
+            </a>
+            <a href="apply-job.html" class="sidebar-link">
+                <span class="icon">💼</span>
+                Apply job
+            </a>
+            <a href="apply-internship.html" class="sidebar-link">
+                <span class="icon">🎓</span>
+                Apply internship
+            </a>
+            <a href="posts.html" class="sidebar-link">
+                <span class="icon">📝</span>
+                Post
+            </a>
+            <a href="update-resume.html" class="sidebar-link">
+                <span class="icon">📄</span>
+                Update Resume
+            </a>
+            <a href="#edit-profile" class="sidebar-link active" onclick="showEditMode()">
+                <span class="icon">✏️</span>
+                Edit Profile
+            </a>
+        </nav>
+    </div>
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="content-header">
+            <h1>Apply job</h1>
+        </div>
+
+        <div class="jobs-grid" id="jobsGrid">
+            <!-- Job cards will be dynamically loaded here -->
+        </div>
+    </div>
+
+    <!-- Job Details Modal -->
+    <div id="jobModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeJobModal()">&times;</span>
+            <h2 id="modalJobTitle">Job Title</h2>
+            <p class="modal-company" id="modalCompany">Company Name</p>
+            <p class="modal-location" id="modalLocation">📍 Location</p>
+            
+            <div class="modal-section">
+                <h3>Job Description</h3>
+                <p id="modalDescription">Job description will appear here...</p>
+            </div>
+
+            <div class="modal-section">
+                <h3>Requirements</h3>
+                <ul id="modalRequirements">
+                    <li>Requirement will appear here...</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>Salary Range</h3>
+                <p id="modalSalary">$XX,XXX - $XX,XXX per year</p>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-apply" onclick="applyForJob()">Apply Now</button>
+                <button class="btn-secondary" onclick="closeJobModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="apply-job-script.js"></script>
+    <script src="theme-toggle.js"></script>
+</body>
+</html>

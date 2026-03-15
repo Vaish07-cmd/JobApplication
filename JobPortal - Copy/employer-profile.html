@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Profile - Work it!</title>
+    <link rel="stylesheet" href="employer-profile-style.css">
+    <link rel="stylesheet" href="theme-system.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="hamburger-btn" onclick="toggleSidebar()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">Workit!</div>
+        </div>
+        <div class="nav-right">
+            <a href="#" class="nav-link">Employer Portal</a>
+            <button class="signin-btn" onclick="logoutUser()">Sign out</button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <div id="sidebar" class="sidebar">
+        <button class="close-sidebar" onclick="toggleSidebar()">&times;</button>
+        <div class="sidebar-header">
+            <div class="logo">Workit!</div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="employer-dashboard.html" class="sidebar-link">
+                <span class="icon">📊</span>
+                Dashboard
+            </a>
+            <a href="employer-post-job.html" class="sidebar-link">
+                <span class="icon">💼</span>
+                Post Job
+            </a>
+            <a href="employer-post-internship.html" class="sidebar-link">
+                <span class="icon">🎓</span>
+                Post Internship
+            </a>
+            <a href="employer-applications.html" class="sidebar-link">
+                <span class="icon">📨</span>
+                View Applications
+            </a>
+            <a href="employer-my-posts.html" class="sidebar-link">
+                <span class="icon">📝</span>
+                My Job Posts
+            </a>
+            <a href="employer-profile.html" class="sidebar-link active">
+                <span class="icon">🏢</span>
+                Company Profile
+            </a>
+        </nav>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="content-header">
+            <h1>Company Profile</h1>
+            <button class="btn-edit-mode" id="editModeBtn" onclick="toggleEditMode()">
+                <span>✏️</span> Edit Profile
+            </button>
+        </div>
+
+        <div class="profile-container">
+            <!-- Company Logo Section -->
+            <div class="profile-section logo-section">
+                <div class="logo-container">
+                    <img id="companyLogo" src="https://via.placeholder.com/150?text=Logo" alt="Company Logo">
+                    <div class="logo-upload" id="logoUploadSection" style="display: none;">
+                        <input type="file" id="logoInput" accept="image/*" onchange="previewLogo(event)" style="display: none;">
+                        <button type="button" class="btn-upload" onclick="document.getElementById('logoInput').click()">
+                            📸 Change Logo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Company Information -->
+            <div class="profile-section">
+                <h2>Company Information</h2>
+                
+                <!-- Display Mode -->
+                <div id="infoDisplay" class="info-display">
+                    <div class="info-row">
+                        <span class="label">Company Name:</span>
+                        <span class="value" id="displayCompanyName">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Industry:</span>
+                        <span class="value" id="displayIndustry">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Company Size:</span>
+                        <span class="value" id="displaySize">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Founded Year:</span>
+                        <span class="value" id="displayFounded">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Website:</span>
+                        <span class="value" id="displayWebsite">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Location:</span>
+                        <span class="value" id="displayLocation">-</span>
+                    </div>
+                </div>
+
+                <!-- Edit Mode -->
+                <div id="infoEdit" class="info-edit" style="display: none;">
+                    <div class="form-group">
+                        <label for="companyName">Company Name *</label>
+                        <input type="text" id="companyName" placeholder="Your Company Name" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="industry">Industry *</label>
+                            <select id="industry" required>
+                                <option value="">Select Industry</option>
+                                <option value="Technology">Technology</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Education">Education</option>
+                                <option value="E-commerce">E-commerce</option>
+                                <option value="Manufacturing">Manufacturing</option>
+                                <option value="Consulting">Consulting</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Real Estate">Real Estate</option>
+                                <option value="Hospitality">Hospitality</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="companySize">Company Size *</label>
+                            <select id="companySize" required>
+                                <option value="">Select Size</option>
+                                <option value="1-10">1-10 employees</option>
+                                <option value="11-50">11-50 employees</option>
+                                <option value="51-200">51-200 employees</option>
+                                <option value="201-500">201-500 employees</option>
+                                <option value="501-1000">501-1000 employees</option>
+                                <option value="1000+">1000+ employees</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="founded">Founded Year</label>
+                            <input type="number" id="founded" placeholder="2020" min="1800" max="2026">
+                        </div>
+                        <div class="form-group">
+                            <label for="website">Website</label>
+                            <input type="url" id="website" placeholder="https://www.yourcompany.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Headquarters Location *</label>
+                        <input type="text" id="location" placeholder="San Francisco, CA" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Company -->
+            <div class="profile-section">
+                <h2>About Company</h2>
+                
+                <!-- Display Mode -->
+                <div id="aboutDisplay" class="info-display">
+                    <p id="displayAbout">Tell job seekers about your company, mission, and values...</p>
+                </div>
+
+                <!-- Edit Mode -->
+                <div id="aboutEdit" class="info-edit" style="display: none;">
+                    <div class="form-group">
+                        <label for="about">Company Description</label>
+                        <textarea id="about" rows="6" placeholder="Describe your company, mission, and what makes you unique..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Company Culture -->
+            <div class="profile-section">
+                <h2>Company Culture & Values</h2>
+                
+                <!-- Display Mode -->
+                <div id="cultureDisplay" class="info-display">
+                    <p id="displayCulture">Share your company culture and core values...</p>
+                </div>
+
+                <!-- Edit Mode -->
+                <div id="cultureEdit" class="info-edit" style="display: none;">
+                    <div class="form-group">
+                        <label for="culture">Culture & Values</label>
+                        <textarea id="culture" rows="5" placeholder="Describe your company culture, values, and work environment..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="profile-section">
+                <h2>Contact Information</h2>
+                
+                <!-- Display Mode -->
+                <div id="contactDisplay" class="info-display">
+                    <div class="info-row">
+                        <span class="label">Contact Email:</span>
+                        <span class="value" id="displayEmail">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Phone:</span>
+                        <span class="value" id="displayPhone">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">LinkedIn:</span>
+                        <span class="value" id="displayLinkedin">-</span>
+                    </div>
+                </div>
+
+                <!-- Edit Mode -->
+                <div id="contactEdit" class="info-edit" style="display: none;">
+                    <div class="form-group">
+                        <label for="email">Contact Email *</label>
+                        <input type="email" id="email" placeholder="contact@company.com" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label for="linkedin">LinkedIn Profile</label>
+                            <input type="url" id="linkedin" placeholder="https://linkedin.com/company/yourcompany">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="profile-actions" id="actionButtons" style="display: none;">
+                <button class="btn-save" onclick="saveProfile()">
+                    <span>💾</span> Save Changes
+                </button>
+                <button class="btn-cancel" onclick="cancelEdit()">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="employer-profile-script.js"></script>
+    <script src ="theme-toggle.js"></script>
+</body>
+</html>

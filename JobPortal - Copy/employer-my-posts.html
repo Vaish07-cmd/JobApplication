@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Job Posts - Work it!</title>
+    <link rel="stylesheet" href="employer-my-posts-style.css">
+    <link rel="stylesheet" href="theme-system.css">
+    
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="hamburger-btn" onclick="toggleSidebar()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">Workit!</div>
+        </div>
+        <div class="nav-right">
+            <a href="#" class="nav-link">Employer Portal</a>
+            <!-- Top Right Buttons (KEEP THESE) -->
+            <button class="btn-primary" onclick="window.location.href='employer-post-job.html'">
+                💼 Post New Job
+            </button>
+            <button class="btn-primary" onclick="window.location.href='employer-post-internship.html'">
+                🎓 Post New Internship
+            </button>
+            <button class="signin-btn" onclick="logoutUser()">Sign out</button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <div id="sidebar" class="sidebar">
+        <button class="close-sidebar" onclick="toggleSidebar()">&times;</button>
+        <div class="sidebar-header">
+            <div class="logo">Workit!</div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="employer-dashboard.html" class="sidebar-link">
+                <span class="icon">📊</span>
+                Dashboard
+            </a>
+            <a href="employer-post-job.html" class="sidebar-link">
+                <span class="icon">💼</span>
+                Post Job
+            </a>
+            <a href="employer-post-internship.html" class="sidebar-link">
+                <span class="icon">🎓</span>
+                Post Internship
+            </a>
+            <a href="employer-applications.html" class="sidebar-link">
+                <span class="icon">📨</span>
+                View Applications
+            </a>
+            <a href="employer-my-posts.html" class="sidebar-link active">
+                <span class="icon">📝</span>
+                My Job Posts
+            </a>
+            <a href="employer-profile.html" class="sidebar-link">
+                <span class="icon">🏢</span>
+                Company Profile
+            </a>
+        </nav>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="content-header">
+            <h1>My Job Posts</h1>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class="filter-tab active" onclick="filterPosts('all')">
+                All Posts (<span id="allCount">0</span>)
+            </button>
+            <button class="filter-tab" onclick="filterPosts('jobs')">
+                Jobs (<span id="jobsCount">0</span>)
+            </button>
+            <button class="filter-tab" onclick="filterPosts('internships')">
+                Internships (<span id="internshipsCount">0</span>)
+            </button>
+        </div>
+
+        <!-- Posts Grid -->
+        <div class="posts-grid" id="postsGrid">
+            <!-- Posts will be dynamically loaded here -->
+        </div>
+
+        <!-- Empty State (BUTTONS REMOVED FROM HERE) -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-icon">📭</div>
+            <h2>No posts yet</h2>
+            <p>Start by posting your first job or internship!</p>
+            <!-- REMOVED: Bottom-left buttons that were here -->
+        </div>
+    </div>
+
+    <!-- View/Edit Post Modal -->
+    <div id="postModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closePostModal()">&times;</span>
+            <h2 id="modalTitle">Job Details</h2>
+            <div id="modalBody" class="modal-body"></div>
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="editPost()">Edit</button>
+                <button class="btn-danger" onclick="deletePost()">Delete</button>
+                <button class="btn-secondary" onclick="closePostModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="employer-my-posts-script.js"></script>
+    <script src="theme-toggle.js"></script>
+</body>
+</html>

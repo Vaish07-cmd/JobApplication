@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Projects - Work it!</title>
+<link rel="stylesheet" href="posts-style.css">
+<link rel="stylesheet" href="theme-system.css">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar">
+<div class="nav-left">
+<button class="hamburger-btn" onclick="toggleSidebar()">
+<span></span>
+<span></span>
+<span></span>
+</button>
+<div class="logo">Workit!</div>
+</div>
+<div class="nav-right">
+<!-- <a href="#posts" class="nav-link">Projects</a> -->
+<button class="signin-btn" onclick="logoutUser()">Sign out</button>
+</div>
+</nav>
+
+<!-- Sidebar Menu -->
+    <div id="sidebar" class="sidebar">
+        <button class="close-sidebar" onclick="toggleSidebar()">&times;</button>
+        <div class="sidebar-header">
+            <div class="logo">Workit!</div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link">
+                <span class="icon">📊</span>
+                Dashboard
+            </a>
+            <a href="apply-job.html" class="sidebar-link">
+                <span class="icon">💼</span>
+                Apply Job
+            </a>
+            <a href="apply-internship.html" class="sidebar-link">
+                <span class="icon">🎓</span>
+                Apply Internship
+            </a>
+            <a href="my-applications.html" class="sidebar-link active">
+                <span class="icon">📋</span>
+                My Applications
+            </a>
+            <a href="posts.html" class="sidebar-link">
+                <span class="icon">📝</span>
+                Posts
+            </a>
+            <a href="update-resume.html" class="sidebar-link">
+                <span class="icon">📄</span>
+                Update Resume
+            </a>
+            <a href="profile.html" class="sidebar-link">
+                <span class="icon">👤</span>
+                Profile
+            </a>
+        </nav>
+    </div>
+
+<!-- Sidebar Overlay -->
+<div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<!-- Main Content -->
+<div class="main-container">
+<div class="content-header">
+<h1>My Projects</h1>
+</div>
+
+<!-- Add New Project Card -->
+<div class="add-post-card" onclick="openAddProjectModal()">
+<span class="add-icon">+</span>
+<span class="add-text">Add New Project</span>
+</div>
+
+<!-- Projects Grid -->
+<div class="posts-grid" id="projectsGrid">
+<!-- Project cards will be dynamically loaded here -->
+</div>
+
+<!-- Empty State -->
+<div id="emptyState" class="empty-state" style="display: none;">
+<p>No projects yet. Click "Add New Project" to showcase your first project!</p>
+</div>
+</div>
+
+<!-- Add Project Modal -->
+<div id="addProjectModal" class="modal">
+<div class="modal-content">
+<span class="close-modal" onclick="closeAddProjectModal()">&times;</span>
+<h2>Add New Project</h2>
+<form id="addProjectForm" onsubmit="createProject(event)">
+<div class="form-group">
+<label for="projectTitle">Project Title *</label>
+<input type="text" id="projectTitle" required placeholder="Enter your project name">
+</div>
+
+<div class="form-group">
+<label for="projectDescription">Description *</label>
+<textarea id="projectDescription" rows="4" required placeholder="Describe your project in detail..."></textarea>
+</div>
+
+<div class="form-group">
+<label for="projectSkills">Skills/Technologies Used *</label>
+<input type="text" id="projectSkills" required placeholder="e.g., React, Node.js, MongoDB (comma separated)">
+<small>Separate multiple skills with commas</small>
+</div>
+
+<div class="form-group">
+<label for="projectObjectives">Objectives/Goals</label>
+<textarea id="projectObjectives" rows="3" placeholder="What were the main objectives of this project?"></textarea>
+</div>
+
+<div class="form-group">
+<label for="projectUseCase">Use Case/Problem Solved</label>
+<textarea id="projectUseCase" rows="3" placeholder="What problem does this project solve? Who is it for?"></textarea>
+</div>
+
+<div class="form-group">
+<label for="projectRemarks">Additional Remarks</label>
+<textarea id="projectRemarks" rows="2" placeholder="Any additional notes, achievements, or lessons learned..."></textarea>
+</div>
+
+<div class="form-group">
+<label for="projectLinks">Project Links (Optional)</label>
+<input type="url" id="projectGithub" placeholder="GitHub Repository URL" style="margin-bottom: 10px;">
+<input type="url" id="projectDemo" placeholder="Live Demo URL">
+</div>
+
+<div class="form-group">
+<label>Upload Media (Image or Video)</label>
+<div class="upload-area" id="uploadArea">
+<input type="file" id="projectMedia" accept="image/*,video/*" onchange="handleMediaUpload(event)">
+<div class="upload-placeholder">
+<span class="upload-icon">📁</span>
+<p>Click to upload image or video</p>
+<small>Supported: JPG, PNG, GIF, MP4, WebM</small>
+</div>
+<div id="mediaPreview" class="media-preview" style="display: none;"></div>
+</div>
+</div>
+
+<div class="form-actions">
+<button type="submit" class="btn-primary">Create Project</button>
+<button type="button" class="btn-secondary" onclick="closeAddProjectModal()">Cancel</button>
+</div>
+</form>
+</div>
+</div>
+
+<!-- View Project Modal -->
+<div id="viewProjectModal" class="modal">
+<div class="modal-content">
+<span class="close-modal" onclick="closeViewProjectModal()">&times;</span>
+<div class="project-header">
+<h2 id="viewProjectTitle">Project Title</h2>
+</div>
+
+<!-- Media Display -->
+<div id="viewProjectMedia" class="project-media-display"></div>
+
+<div class="modal-section">
+<h3>Description</h3>
+<p id="viewProjectDescription">Project description will appear here...</p>
+</div>
+
+<div class="modal-section">
+<h3>Skills & Technologies</h3>
+<div id="viewProjectSkills" class="skills-display"></div>
+</div>
+
+<div class="modal-section" id="viewObjectivesSection">
+<h3>Objectives/Goals</h3>
+<p id="viewProjectObjectives">Objectives will appear here...</p>
+</div>
+
+<div class="modal-section" id="viewUseCaseSection">
+<h3>Use Case</h3>
+<p id="viewProjectUseCase">Use case will appear here...</p>
+</div>
+
+<div class="modal-section" id="viewRemarksSection">
+<h3>Remarks</h3>
+<p id="viewProjectRemarks">Remarks will appear here...</p>
+</div>
+
+<div class="modal-section" id="viewLinksSection">
+<h3>Project Links</h3>
+<div id="viewProjectLinks" class="project-links"></div>
+</div>
+
+<div class="modal-section">
+<p class="post-meta">Created by: <strong id="viewProjectAuthor">User Name</strong></p>
+<p class="post-meta">Created on: <strong id="viewProjectDate">Date</strong></p>
+</div>
+
+<div class="modal-actions">
+<button class="btn-secondary" onclick="closeViewProjectModal()">Close</button>
+<button class="btn-danger" onclick="deleteCurrentProject()">Delete Project</button>
+</div>
+</div>
+</div>
+
+<script src="posts-script.js"></script>
+<script src="theme-toggle.js"></script>
+</body>
+</html>

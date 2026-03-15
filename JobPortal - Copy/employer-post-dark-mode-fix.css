@@ -1,0 +1,63 @@
+/* =====================================================
+   MINIMAL DARK MODE FIX - ONLY BACKGROUND COLORS
+   ===================================================== */
+
+/* Form sections - Change white to dark background ONLY */
+[data-theme="dark"] .form-section,
+[data-theme="dark"] .post-form-container,
+[data-theme="dark"] .form-container,
+[data-theme="dark"] .job-form-section,
+[data-theme="dark"] .form-card {
+    background: var(--bg-secondary, #1e293b) !important;
+}
+
+/* Input fields - Change white background to dark ONLY */
+[data-theme="dark"] input[type="text"],
+[data-theme="dark"] input[type="email"],
+[data-theme="dark"] input[type="number"],
+[data-theme="dark"] input[type="url"],
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+    background: var(--bg-card, #334155) !important;
+    color: var(--text-primary, #f1f5f9) !important;
+    border-color: var(--border-color, #475569) !important;
+}
+
+/* Placeholder text color */
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+    color: var(--text-tertiary, #94a3b8) !important;
+}
+
+/* Select dropdown options */
+[data-theme="dark"] select option {
+    background: var(--bg-card, #334155) !important;
+    color: var(--text-primary, #f1f5f9) !important;
+}
+
+/* Labels - Change text color for visibility */
+[data-theme="dark"] .form-group label,
+[data-theme="dark"] label {
+    color: var(--text-primary, #f1f5f9) !important;
+}
+
+/* Helper/hint text */
+[data-theme="dark"] .helper-text,
+[data-theme="dark"] small,
+[data-theme="dark"] .form-hint {
+    color: var(--text-tertiary, #94a3b8) !important;
+}
+
+/* Any white boxes */
+[data-theme="dark"] .white-box,
+[data-theme="dark"] .card-white,
+[data-theme="dark"] .bg-white {
+    background: var(--bg-secondary, #1e293b) !important;
+}
+
+/* Form section headings */
+[data-theme="dark"] .form-section h2,
+[data-theme="dark"] .form-section h3 {
+    color: var(--text-primary, #f1f5f9) !important;
+}
+

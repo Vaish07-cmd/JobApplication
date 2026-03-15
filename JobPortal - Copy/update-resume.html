@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Resume - Work it!</title>
+    <link rel="stylesheet" href="resume-style.css">
+    <link rel="stylesheet" href="theme-system.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="hamburger-btn" onclick="toggleSidebar()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">Workit!</div>
+        </div>
+        <div class="nav-right">
+            <!-- <a href="#posts" class="nav-link">Posts</a> -->
+            <button class="signin-btn" onclick="logoutUser()">Sign out</button>
+        </div>
+    </nav>
+
+  <!-- Sidebar Menu -->
+    <div id="sidebar" class="sidebar">
+        <button class="close-sidebar" onclick="toggleSidebar()">&times;</button>
+        <div class="sidebar-header">
+            <div class="logo">Workit!</div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link">
+                <span class="icon">📊</span>
+                Dashboard
+            </a>
+            <a href="apply-job.html" class="sidebar-link">
+                <span class="icon">💼</span>
+                Apply Job
+            </a>
+            <a href="apply-internship.html" class="sidebar-link">
+                <span class="icon">🎓</span>
+                Apply Internship
+            </a>
+            <a href="my-applications.html" class="sidebar-link active">
+                <span class="icon">📋</span>
+                My Applications
+            </a>
+            <a href="posts.html" class="sidebar-link">
+                <span class="icon">📝</span>
+                Posts
+            </a>
+            <a href="update-resume.html" class="sidebar-link">
+                <span class="icon">📄</span>
+                Update Resume
+            </a>
+            <a href="profile.html" class="sidebar-link">
+                <span class="icon">👤</span>
+                Profile
+            </a>
+        </nav>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="content-header">
+            <h1>Update Resume</h1>
+            <div class="header-actions">
+                <button class="btn-preview" onclick="previewResume()">👁️ Preview</button>
+                <button class="btn-download" onclick="downloadResume()">⬇️ Download</button>
+            </div>
+        </div>
+
+        <div class="resume-builder">
+            <!-- Personal Information -->
+            <div class="resume-section">
+                <h2>Personal Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" placeholder="New York, NY">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="linkedin">LinkedIn URL</label>
+                    <input type="url" id="linkedin" placeholder="https://linkedin.com/in/johndoe">
+                </div>
+                <div class="form-group">
+                    <label for="website">Website/Portfolio</label>
+                    <input type="url" id="website" placeholder="https://johndoe.com">
+                </div>
+            </div>
+
+            <!-- Professional Summary -->
+            <div class="resume-section">
+                <h2>Professional Summary</h2>
+                <div class="form-group">
+                    <label for="summary">Summary</label>
+                    <textarea id="summary" rows="4" placeholder="Brief professional summary highlighting your key achievements and skills..."></textarea>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="resume-section">
+                <h2>Education</h2>
+                <div id="educationList"></div>
+                <button class="btn-add" onclick="addEducation()">+ Add Education</button>
+            </div>
+
+            <!-- Work Experience -->
+            <div class="resume-section">
+                <h2>Work Experience</h2>
+                <div id="experienceList"></div>
+                <button class="btn-add" onclick="addExperience()">+ Add Experience</button>
+            </div>
+
+            <!-- Skills -->
+            <div class="resume-section">
+                <h2>Skills</h2>
+                <div class="form-group">
+                    <label for="skillInput">Add Skills (press Enter after each skill)</label>
+                    <input type="text" id="skillInput" placeholder="e.g., JavaScript, Project Management">
+                    <div id="skillsList" class="skills-display"></div>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="resume-section">
+                <h2>Certifications (Optional)</h2>
+                <div id="certificationsList"></div>
+                <button class="btn-add" onclick="addCertification()">+ Add Certification</button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="bottom-actions">
+                <button class="btn-save" onclick="saveResume()">💾 Save Resume</button>
+                <button class="btn-clear" onclick="clearResume()">🗑️ Clear All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content preview-content">
+            <span class="close-modal" onclick="closePreview()">&times;</span>
+            <h2>Resume Preview</h2>
+            <div id="resumePreview" class="resume-preview"></div>
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="downloadResume()">Download Resume</button>
+                <button class="btn-secondary" onclick="closePreview()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="resume-script.js"></script>
+    <script src="theme-toggle.js"></script>
+</body>
+</html>

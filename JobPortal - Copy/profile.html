@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Work it!</title>
+    <link rel="stylesheet" href="profile-style.css">
+    <link rel="stylesheet" href="theme-system.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="hamburger-btn" onclick="toggleSidebar()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">Workit!</div>
+        </div>
+        <div class="nav-links">
+            <!-- <a href="#posts">Posts</a> -->
+            <button class="signin-btn" onclick="logoutUser()">Sign out</button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <div id="sidebar" class="sidebar">
+        <button class="close-sidebar" onclick="toggleSidebar()">&times;</button>
+        <div class="sidebar-header">
+            <div class="logo">Workit!</div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link">
+                <span class="icon">📊</span>
+                Dashboard
+            </a>
+            <a href="apply-job.html" class="sidebar-link">
+                <span class="icon">💼</span>
+                Apply Job
+            </a>
+            <a href="apply-internship.html" class="sidebar-link">
+                <span class="icon">🎓</span>
+                Apply Internship
+            </a>
+            <a href="my-applications.html" class="sidebar-link active">
+                <span class="icon">📋</span>
+                My Applications
+            </a>
+            <a href="posts.html" class="sidebar-link">
+                <span class="icon">📝</span>
+                Posts
+            </a>
+            <a href="update-resume.html" class="sidebar-link">
+                <span class="icon">📄</span>
+                Update Resume
+            </a>
+            <a href="profile.html" class="sidebar-link">
+                <span class="icon">👤</span>
+                Profile
+            </a>
+        </nav>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="profile-container">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <img id="avatarImg" src="https://via.placeholder.com/150" alt="Profile Picture">
+                    <label for="avatarUpload" class="avatar-upload-label" id="avatarUploadLabel" style="display: none;">
+                        <input type="file" id="avatarUpload" accept="image/*" onchange="previewAvatar(event)">
+                        Change Photo
+                    </label>
+                </div>
+                <div class="profile-info">
+                    <h1 id="profileName">Your Name</h1>
+                    <p id="profileSpecialization">Your specializations (e.g. Web developer)</p>
+                </div>
+            </div>
+
+            <!-- Profile Content -->
+            <div class="profile-content">
+                <!-- About Me Section -->
+                <div class="profile-section">
+                    <h2>About me :</h2>
+                    <div id="aboutDisplay" class="section-display">
+                        <p id="aboutText">Tell us about yourself, your experience, and what you're looking for...</p>
+                    </div>
+                    <div id="aboutEdit" class="section-edit" style="display: none;">
+                        <textarea id="aboutTextarea" rows="5" placeholder="Tell us about yourself..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Skills Section -->
+                <div class="profile-section">
+                    <h2>Skills:</h2>
+                    <div id="skillsDisplay" class="section-display">
+                        <div id="skillsList" class="skills-list">
+                            <span class="skill-tag">Add your skills</span>
+                        </div>
+                    </div>
+                    <div id="skillsEdit" class="section-edit" style="display: none;">
+                        <input type="text" id="skillInput" placeholder="Enter a skill and press Enter">
+                        <div id="skillsEditList" class="skills-edit-list"></div>
+                    </div>
+                </div>
+
+                <!-- Edit/Save Buttons -->
+                <div class="profile-actions">
+                    <button id="editBtn" class="btn-primary" onclick="toggleEditMode()">Edit Profile</button>
+                    <button id="saveBtn" class="btn-success" onclick="saveProfile()" style="display: none;">Save Changes</button>
+                    <button id="cancelBtn" class="btn-secondary" onclick="cancelEdit()" style="display: none;">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="profile-script.js"></script>
+    <script src="theme-toggle.js"></script>
+</body>
+</html>

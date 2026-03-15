@@ -1,0 +1,431 @@
+/* ================================
+   THEME SYSTEM - DARK/LIGHT MODE
+   ================================ */
+
+:root {
+    /* Light Theme (Default) */
+    --bg-primary: #e8e8e8;
+    --bg-secondary: #fff;
+    --bg-card: #c8d9e6;
+    --bg-navbar: #fff;
+    --bg-sidebar: linear-gradient(180deg, #7fa8d4 0%, #6B9BD1 100%);
+    --bg-hero-overlay: rgba(0, 0, 0, 0.35);
+    --bg-section: #f5f5f5;
+    --bg-input: rgba(0, 0, 0, 0.3);
+    --bg-modal: rgba(0, 0, 0, 0.85);
+    
+    --text-primary: #333;
+    --text-secondary: #4a5a6a;
+    --text-tertiary: #5a6a7a;
+    --text-light: #666;
+    --text-white: #fff;
+    
+    --accent-primary: #6B9BD1;
+    --accent-hover: #5a8ac0;
+    --accent-gradient: linear-gradient(135deg, #667eea, #764ba2);
+    
+    --border-color: #e0e0e0;
+    --border-light: rgba(255, 255, 255, 0.3);
+    
+    --shadow: rgba(0, 0, 0, 0.08);
+    --shadow-hover: rgba(0, 0, 0, 0.15);
+    --shadow-strong: rgba(0, 0, 0, 0.2);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-card: #334155;
+    --bg-navbar: #1e293b;
+    --bg-sidebar: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    --bg-hero-overlay: rgba(0, 0, 0, 0.6);
+    --bg-section: #1e293b;
+    --bg-input: rgba(255, 255, 255, 0.1);
+    --bg-modal: rgba(0, 0, 0, 0.95);
+    
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e0;
+    --text-tertiary: #94a3b8;
+    --text-light: #64748b;
+    --text-white: #fff;
+    
+    --accent-primary: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --accent-gradient: linear-gradient(135deg, #667eea, #764ba2);
+    
+    --border-color: #475569;
+    --border-light: rgba(255, 255, 255, 0.1);
+    
+    --shadow: rgba(0, 0, 0, 0.3);
+    --shadow-hover: rgba(0, 0, 0, 0.5);
+    --shadow-strong: rgba(0, 0, 0, 0.7);
+}
+
+/* Theme Toggle Switch in Navbar */
+.theme-toggle-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.theme-toggle {
+    position: relative;
+    width: 60px;
+    height: 30px;
+    background: #ddd;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid var(--border-color);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.05);
+}
+
+[data-theme="dark"] .theme-toggle {
+    background: var(--accent-primary);
+}
+
+.theme-toggle-slider {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+[data-theme="dark"] .theme-toggle-slider {
+    transform: translateX(30px);
+}
+
+.theme-icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    transition: opacity 0.3s ease;
+}
+
+.theme-icon.sun {
+    left: 8px;
+    opacity: 1;
+}
+
+.theme-icon.moon {
+    right: 8px;
+    opacity: 0.3;
+    color: #fff;
+}
+
+[data-theme="dark"] .theme-icon.sun {
+    opacity: 0.3;
+}
+
+[data-theme="dark"] .theme-icon.moon {
+    opacity: 1;
+}
+
+/* Smooth transitions for theme change */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+}
+
+/* Apply theme variables */
+body {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+}
+
+.navbar {
+    background: var(--bg-navbar) !important;
+    box-shadow: 0 2px 5px var(--shadow) !important;
+}
+
+.logo {
+    color: var(--accent-primary) !important;
+}
+
+.nav-link,
+.nav-links a,
+.nav-right a {
+    color: var(--text-primary) !important;
+}
+
+.nav-link:hover,
+.nav-links a:hover {
+    color: var(--accent-primary) !important;
+}
+
+.signin-btn {
+    background: var(--accent-primary) !important;
+    color: var(--text-white) !important;
+}
+
+.signin-btn:hover {
+    background: var(--accent-hover) !important;
+}
+
+.sidebar {
+    background: var(--bg-sidebar) !important;
+}
+
+.sidebar-link {
+    color: var(--text-secondary) !important;
+}
+
+.close-sidebar {
+    background: var(--border-light) !important;
+    color: var(--text-white) !important;
+}
+
+.dashboard-card,
+.job-card,
+.post-card,
+.project-card,
+.resume-section {
+    background: var(--bg-card) !important;
+    box-shadow: 0 2px 8px var(--shadow) !important;
+}
+
+.dashboard-card:hover,
+.job-card:hover,
+.post-card:hover {
+    box-shadow: 0 4px 12px var(--shadow-hover) !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary) !important;
+}
+
+p,
+.description,
+.subtitle,
+.user-name {
+    color: var(--text-secondary) !important;
+}
+
+.count,
+.stat-value {
+    color: var(--text-primary) !important;
+}
+
+input,
+textarea,
+select {
+    background: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-light) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--accent-primary) !important;
+}
+
+.modal {
+    background: var(--bg-modal) !important;
+}
+
+.modal-content {
+    background: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+}
+
+.close-modal {
+    color: var(--text-light) !important;
+}
+
+.close-modal:hover {
+    color: var(--text-primary) !important;
+}
+
+.hero {
+    color: var(--text-white) !important;
+}
+
+.hero::before {
+    background: var(--bg-hero-overlay) !important;
+}
+
+.frequent-jobs {
+    background: var(--bg-section) !important;
+}
+
+.frequent-jobs h2 {
+    color: var(--text-primary) !important;
+}
+
+.profile-container {
+    background: var(--bg-secondary) !important;
+}
+
+.profile-header {
+    background: var(--accent-gradient) !important;
+}
+
+.section-display {
+    background: var(--bg-card) !important;
+}
+
+.container {
+    background: var(--bg-input) !important;
+    border-color: var(--border-light) !important;
+}
+
+.btn-primary,
+.btn-apply,
+.btn-save {
+    background: var(--accent-primary) !important;
+    color: var(--text-white) !important;
+}
+
+.btn-primary:hover,
+.btn-apply:hover,
+.btn-save:hover {
+    background: var(--accent-hover) !important;
+}
+
+.btn-secondary {
+    background: var(--border-color) !important;
+    color: var(--text-secondary) !important;
+}
+
+.btn-add {
+    background: var(--border-color) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+.skill-tag,
+.skill-badge,
+.skill-chip {
+    background: var(--accent-gradient) !important;
+    color: var(--text-white) !important;
+}
+
+.hamburger-btn span {
+    background: var(--text-primary) !important;
+}
+
+.hamburger-btn:hover span {
+    background: var(--accent-primary) !important;
+}
+
+.stat-label {
+    color: var(--text-tertiary) !important;
+}
+
+.empty-state,
+.empty-message {
+    color: var(--text-tertiary) !important;
+}
+
+.post-author,
+.post-date,
+.post-meta {
+    color: var(--text-tertiary) !important;
+}
+
+.project-card-media {
+    background: var(--bg-card) !important;
+}
+
+.upload-area {
+    border-color: var(--border-color) !important;
+    background: var(--bg-card) !important;
+}
+
+.upload-placeholder p {
+    color: var(--text-primary) !important;
+}
+
+.upload-placeholder small {
+    color: var(--text-light) !important;
+}
+
+.resume-preview {
+    background: var(--bg-secondary) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+.resume-preview .contact-info {
+    color: var(--text-secondary) !important;
+    border-color: var(--border-color) !important;
+}
+
+.resume-preview .section-title {
+    color: var(--text-primary) !important;
+    border-color: var(--accent-primary) !important;
+}
+
+.specializations-content p {
+    color: var(--text-secondary) !important;
+}
+
+.sidebar-overlay {
+    background: var(--bg-modal) !important;
+}
+
+.register-popup-overlay {
+    background: var(--bg-modal) !important;
+}
+
+.form-footer,
+.form-footer a {
+    color: var(--text-white) !important;
+}
+
+.job-footer {
+    border-color: var(--border-color) !important;
+}
+
+.salary {
+    color: var(--text-primary) !important;
+}
+
+.post-footer {
+    border-color: var(--border-color) !important;
+}
+
+.dynamic-item {
+    background: var(--bg-card) !important;
+}
+
+.add-post-card {
+    background: var(--accent-gradient) !important;
+}
+
+.company,
+.location {
+    color: var(--text-tertiary) !important;
+}
+
+.item-title {
+    color: var(--text-primary) !important;
+}
+
+.item-subtitle,
+.item-date {
+    color: var(--text-tertiary) !important;
+}
+
+.item-description {
+    color: var(--text-secondary) !important;
+}

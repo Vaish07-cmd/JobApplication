@@ -1,0 +1,33 @@
+/* =====================================================
+   FIX ONLY FOR DROPDOWN SELECT OPTIONS - TEXT SIZE
+   ===================================================== */
+
+/* Make dropdown options text larger and more readable */
+[data-theme="dark"] select option {
+    font-size: 16px !important;  
+    padding: 10px !important;    
+    line-height: 1.5 !important; 
+    background: var(--bg-card, #334155) !important;
+    color: var(--text-primary, #f1f5f9) !important;
+}
+
+/* Also fix the select element itself */
+[data-theme="dark"] select {
+    font-size: 16px !important;  /* Match the options size */
+    padding: 12px !important;    /* Better padding */
+    background: var(--bg-card, #334155) !important;
+    color: var(--text-primary, #f1f5f9) !important;
+    border-color: var(--border-color, #475569) !important;
+}
+
+
+select option {
+    font-size: 16px !important;
+    padding: 10px !important;
+    line-height: 1.5 !important;
+}
+
+select {
+    font-size: 16px !important;
+    padding: 12px !important;
+}

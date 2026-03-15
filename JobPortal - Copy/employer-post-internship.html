@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Internship - Work it!</title>
+    <link rel="stylesheet" href="employer-post-style.css">
+     <link rel="stylesheet" href="theme-system.css">
+     <link rel="stylesheet" href="employer-post-dark-mode-fix.css">
+      <link rel="stylesheet" href="dropdown-fix.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="hamburger-btn" onclick="toggleSidebar()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">Workit!</div>
+        </div>
+        <div class="nav-right">
+            <a href="#" class="nav-link">Employer Portal</a>
+            <button class="signin-btn" onclick="logoutUser()">Sign out</button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <div id="sidebar" class="sidebar">
+        <button class="close-sidebar" onclick="toggleSidebar()">&times;</button>
+        <div class="sidebar-header">
+            <div class="logo">Workit!</div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="employer-dashboard.html" class="sidebar-link">
+                <span class="icon">📊</span>
+                Dashboard
+            </a>
+            <a href="employer-post-job.html" class="sidebar-link">
+                <span class="icon">💼</span>
+                Post Job
+            </a>
+            <a href="employer-post-internship.html" class="sidebar-link active">
+                <span class="icon">🎓</span>
+                Post Internship
+            </a>
+            <a href="employer-applications.html" class="sidebar-link">
+                <span class="icon">📨</span>
+                View Applications
+            </a>
+            <a href="employer-my-posts.html" class="sidebar-link">
+                <span class="icon">📝</span>
+                My Job Posts
+            </a>
+            <a href="employer-profile.html" class="sidebar-link">
+                <span class="icon">🏢</span>
+                Company Profile
+            </a>
+        </nav>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="content-header">
+            <h1>Post a New Internship</h1>
+            <p class="subtitle">Fill in the details below to create a new internship posting</p>
+        </div>
+
+        <div class="form-container">
+            <form id="postInternshipForm" onsubmit="submitInternship(event)">
+                <!-- Internship Title -->
+                <div class="form-section">
+                    <h2>Internship Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="internshipTitle">Internship Title *</label>
+                        <input type="text" id="internshipTitle" required placeholder="e.g., Software Development Intern">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="internshipCategory">Internship Category *</label>
+                            <select id="internshipCategory" required>
+                                <option value="">Select a category</option>
+                                <option value="Software Development">Software Development</option>
+                                <option value="Design">Design</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Sales">Sales</option>
+                                <option value="Data Science">Data Science</option>
+                                <option value="Product Management">Product Management</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Human Resources">Human Resources</option>
+                                <option value="Operations">Operations</option>
+                                <option value="Content Writing">Content Writing</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="internshipDuration">Duration *</label>
+                            <select id="internshipDuration" required>
+                                <option value="">Select duration</option>
+                                <option value="1-2 months">1-2 months</option>
+                                <option value="3 months">3 months</option>
+                                <option value="6 months">6 months</option>
+                                <option value="6-12 months">6-12 months</option>
+                                <option value="Flexible">Flexible</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="internshipLocation">Location *</label>
+                            <input type="text" id="internshipLocation" required placeholder="e.g., San Francisco, CA or Remote">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="workMode">Work Mode *</label>
+                            <select id="workMode" required>
+                                <option value="">Select work mode</option>
+                                <option value="On-site">On-site</option>
+                                <option value="Remote">Remote</option>
+                                <option value="Hybrid">Hybrid</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="date" id="startDate">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="internshipType">Internship Type *</label>
+                            <select id="internshipType" required>
+                                <option value="">Select type</option>
+                                <option value="Paid">Paid</option>
+                                <option value="Unpaid">Unpaid</option>
+                                <option value="College Credit">College Credit</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Internship Description -->
+                <div class="form-section">
+                    <h2>Internship Details</h2>
+                    
+                    <div class="form-group">
+                        <label for="internshipDescription">Internship Description *</label>
+                        <textarea id="internshipDescription" rows="6" required placeholder="Provide a detailed description of the internship, what the intern will learn, and the impact they'll make..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="internshipRequirements">Requirements *</label>
+                        <textarea id="internshipRequirements" rows="5" required placeholder="List the required qualifications and skills (one per line)&#10;Example:&#10;• Currently pursuing degree in Computer Science&#10;• Basic knowledge of programming&#10;• Strong communication skills&#10;• Passion for learning"></textarea>
+                        <small>Enter each requirement on a new line. Use • or - for bullet points.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="responsibilities">What You'll Do</label>
+                        <textarea id="responsibilities" rows="5" placeholder="List what the intern will work on (one per line)&#10;Example:&#10;• Assist in developing features&#10;• Participate in team meetings&#10;• Learn from experienced mentors&#10;• Work on real projects"></textarea>
+                        <small>Enter each responsibility on a new line. Use • or - for bullet points.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="learningOutcomes">Learning Outcomes</label>
+                        <textarea id="learningOutcomes" rows="4" placeholder="What skills and knowledge will the intern gain? (one per line)"></textarea>
+                    </div>
+                </div>
+
+                <!-- Compensation -->
+                <div class="form-section">
+                    <h2>Compensation & Benefits</h2>
+                    
+                    <div class="form-row" id="stipendSection">
+                        <div class="form-group">
+                            <label for="stipendAmount">Stipend Amount ($)</label>
+                            <input type="number" id="stipendAmount" placeholder="2000" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="stipendPeriod">Stipend Period</label>
+                            <select id="stipendPeriod">
+                                <option value="per month">Per Month</option>
+                                <option value="total">Total (One-time)</option>
+                                <option value="per hour">Per Hour</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="benefits">Benefits & Perks</label>
+                        <textarea id="benefits" rows="4" placeholder="List any benefits or perks (one per line)&#10;Example:&#10;• Mentorship from senior team members&#10;• Flexible working hours&#10;• Learning and development opportunities&#10;• Potential for full-time offer"></textarea>
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div class="form-section">
+                    <h2>Additional Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="eligibility">Eligibility Criteria</label>
+                        <textarea id="eligibility" rows="3" placeholder="Who is eligible to apply? (e.g., Current students, Recent graduates, Gap year students)"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="applicationDeadline">Application Deadline</label>
+                            <input type="date" id="applicationDeadline">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="positions">Number of Positions *</label>
+                            <input type="number" id="positions" required placeholder="1" min="1" value="1">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="applicationEmail">Application Email *</label>
+                        <input type="email" id="applicationEmail" required placeholder="internships@company.com">
+                        <small>Applicants will send their applications to this email</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="applicationUrl">Application URL (Optional)</label>
+                        <input type="url" id="applicationUrl" placeholder="https://company.com/internships/apply">
+                        <small>External application link if you have one</small>
+                    </div>
+                </div>
+
+                <!-- Submit Buttons -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        <span>📤</span> Post Internship
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="previewInternship()">
+                        <span>👁️</span> Preview
+                    </button>
+                    <button type="button" class="btn-cancel" onclick="window.location.href='employer-dashboard.html'">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closePreview()">&times;</span>
+            <h2>Internship Preview</h2>
+            <div id="internshipPreview" class="job-preview"></div>
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="closePreview()">Close Preview</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="employer-post-internship-script.js"></script>
+       <script src="theme-toggle.js"></script>
+</body>
+</html>

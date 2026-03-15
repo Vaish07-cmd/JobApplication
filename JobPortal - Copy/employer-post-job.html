@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Job - Work it!</title>
+    <link rel="stylesheet" href="employer-post-style.css">
+     <link rel="stylesheet" href="theme-system.css">
+     <link rel="stylesheet" href="employer-post-dark-mode-fix.css">
+      <link rel="stylesheet" href="dropdown-fix.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="hamburger-btn" onclick="toggleSidebar()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">Workit!</div>
+        </div>
+        <div class="nav-right">
+            <a href="#" class="nav-link">Employer Portal</a>
+            <button class="signin-btn" onclick="logoutUser()">Sign out</button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <div id="sidebar" class="sidebar">
+        <button class="close-sidebar" onclick="toggleSidebar()">&times;</button>
+        <div class="sidebar-header">
+            <div class="logo">Workit!</div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="employer-dashboard.html" class="sidebar-link">
+                <span class="icon">📊</span>
+                Dashboard
+            </a>
+            <a href="employer-post-job.html" class="sidebar-link active">
+                <span class="icon">💼</span>
+                Post Job
+            </a>
+            <a href="employer-post-internship.html" class="sidebar-link">
+                <span class="icon">🎓</span>
+                Post Internship
+            </a>
+            <a href="employer-applications.html" class="sidebar-link">
+                <span class="icon">📨</span>
+                View Applications
+            </a>
+            <a href="employer-my-posts.html" class="sidebar-link">
+                <span class="icon">📝</span>
+                My Job Posts
+            </a>
+            <a href="employer-profile.html" class="sidebar-link">
+                <span class="icon">🏢</span>
+                Company Profile
+            </a>
+        </nav>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="content-header">
+            <h1>Post a New Job</h1>
+            <p class="subtitle">Fill in the details below to create a new job posting</p>
+        </div>
+
+        <div class="form-container">
+            <form id="postJobForm" onsubmit="submitJob(event)">
+                <!-- Job Title -->
+                <div class="form-section">
+                    <h2>Job Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="jobTitle">Job Title *</label>
+                        <input type="text" id="jobTitle" required placeholder="e.g., Senior Software Engineer">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jobCategory">Job Category *</label>
+                            <select id="jobCategory" required>
+                                <option value="">Select a category</option>
+                                <option value="Software Development">Software Development</option>
+                                <option value="Design">Design</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Sales">Sales</option>
+                                <option value="Data Science">Data Science</option>
+                                <option value="Product Management">Product Management</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Human Resources">Human Resources</option>
+                                <option value="Operations">Operations</option>
+                                <option value="Customer Support">Customer Support</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobType">Job Type *</label>
+                            <select id="jobType" required>
+                                <option value="">Select job type</option>
+                                <option value="Full-time">Full-time</option>
+                                <option value="Part-time">Part-time</option>
+                                <option value="Contract">Contract</option>
+                                <option value="Freelance">Freelance</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jobLocation">Location *</label>
+                            <input type="text" id="jobLocation" required placeholder="e.g., New York, NY or Remote">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="workMode">Work Mode *</label>
+                            <select id="workMode" required>
+                                <option value="">Select work mode</option>
+                                <option value="On-site">On-site</option>
+                                <option value="Remote">Remote</option>
+                                <option value="Hybrid">Hybrid</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Description -->
+                <div class="form-section">
+                    <h2>Job Details</h2>
+                    
+                    <div class="form-group">
+                        <label for="jobDescription">Job Description *</label>
+                        <textarea id="jobDescription" rows="6" required placeholder="Provide a detailed description of the role, responsibilities, and what makes this opportunity exciting..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobRequirements">Requirements *</label>
+                        <textarea id="jobRequirements" rows="5" required placeholder="List the required qualifications, skills, and experience (one per line)&#10;Example:&#10;• 5+ years of experience in software development&#10;• Proficiency in JavaScript and React&#10;• Strong problem-solving skills"></textarea>
+                        <small>Enter each requirement on a new line. Use • or - for bullet points.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="responsibilities">Key Responsibilities</label>
+                        <textarea id="responsibilities" rows="5" placeholder="List the main responsibilities for this role (one per line)&#10;Example:&#10;• Lead development of new features&#10;• Mentor junior developers&#10;• Collaborate with cross-functional teams"></textarea>
+                        <small>Enter each responsibility on a new line. Use • or - for bullet points.</small>
+                    </div>
+                </div>
+
+                <!-- Compensation -->
+                <div class="form-section">
+                    <h2>Compensation & Benefits</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="salaryMin">Minimum Salary ($) *</label>
+                            <input type="number" id="salaryMin" required placeholder="50000" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="salaryMax">Maximum Salary ($) *</label>
+                            <input type="number" id="salaryMax" required placeholder="100000" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="salaryPeriod">Salary Period *</label>
+                            <select id="salaryPeriod" required>
+                                <option value="per year">Per Year</option>
+                                <option value="per month">Per Month</option>
+                                <option value="per hour">Per Hour</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="benefits">Benefits & Perks</label>
+                        <textarea id="benefits" rows="4" placeholder="List any benefits, perks, or additional compensation (one per line)&#10;Example:&#10;• Health insurance&#10;• 401(k) matching&#10;• Flexible work hours&#10;• Professional development budget"></textarea>
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div class="form-section">
+                    <h2>Additional Information</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="experienceLevel">Experience Level *</label>
+                            <select id="experienceLevel" required>
+                                <option value="">Select experience level</option>
+                                <option value="Entry Level">Entry Level</option>
+                                <option value="Mid Level">Mid Level</option>
+                                <option value="Senior Level">Senior Level</option>
+                                <option value="Lead/Manager">Lead/Manager</option>
+                                <option value="Executive">Executive</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="applicationDeadline">Application Deadline</label>
+                            <input type="date" id="applicationDeadline">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="applicationEmail">Application Email *</label>
+                        <input type="email" id="applicationEmail" required placeholder="careers@company.com">
+                        <small>Applicants will send their applications to this email</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="applicationUrl">Application URL (Optional)</label>
+                        <input type="url" id="applicationUrl" placeholder="https://company.com/careers/apply">
+                        <small>External application link if you have one</small>
+                    </div>
+                </div>
+
+                <!-- Submit Buttons -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        <span>📤</span> Post Job
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="previewJob()">
+                        <span>👁️</span> Preview
+                    </button>
+                    <button type="button" class="btn-cancel" onclick="window.location.href='employer-dashboard.html'">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closePreview()">&times;</span>
+            <h2>Job Preview</h2>
+            <div id="jobPreview" class="job-preview"></div>
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="closePreview()">Close Preview</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="employer-post-job-script.js"></script>
+       <script src="theme-toggle.js"></script>
+</body>
+</html>

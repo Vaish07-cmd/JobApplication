@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Timeline Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .debug-section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #6B9BD1;
+            padding-bottom: 10px;
+        }
+        button {
+            background: #6B9BD1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #5a8ac0;
+        }
+        pre {
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Timeline Debug Tool</h1>
+    
+    <div class="debug-section">
+        <h2>Current Timeline Data</h2>
+        <button onclick="showTimeline()">🔄 Refresh Data</button>
+        <button onclick="clearTimeline()">🗑️ Clear Timeline</button>
+        <div id="timelineData"></div>
+    </div>
+
+    <div class="debug-section">
+        <h2>Test Actions</h2>
+        <button onclick="testAddJob()">➕ Test Add Job</button>
+        <button onclick="testAddInternship()">➕ Test Add Internship</button>
+        <button onclick="testAddPost()">➕ Test Add Post</button>
+        <div id="testResult"></div>
+    </div>
+
+    <div class="debug-section">
+        <h2>All localStorage Data</h2>
+        <button onclick="showAllStorage()">📦 Show All Storage</button>
+        <div id="allStorage"></div>
+    </div>
+
+    <script>
+        // Show current timeline data
+        function showTimeline() {
+            const timeline = localStorage.getItem('activityTimeline');
+            const display = document.getElementById('timelineData');
+            
+            if (!timeline) {
+                display.innerHTML = '<div class="error">❌ No timeline data found!</div>';
+            } else {
+                try {
+                    const data = JSON.parse(timeline);
+                    display.innerHTML = `
+                        <div class="success">✅ Timeline exists!</div>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                        <p><strong>Jobs Count:</strong> ${data.jobs ? data.jobs.reduce((sum, item) => sum + item.count, 0) : 0}</p>
+                        <p><strong>Internships Count:</strong> ${data.internships ? data.internships.reduce((sum, item) => sum + item.count, 0) : 0}</p>
+                        <p><strong>Posts Count:</strong> ${data.posts ? data.posts.reduce((sum, item) => sum + item.count, 0) : 0}</p>
+                    `;
+                } catch (e) {
+                    display.innerHTML = `<div class="error">❌ Error parsing timeline: ${e.message}</div>`;
+                }
+            }
+        }
+
+        // Clear timeline
+        function clearTimeline() {
+            if (confirm('Clear all timeline data?')) {
+                localStorage.removeItem('activityTimeline');
+                showTimeline();
+                alert('Timeline cleared!');
+            }
+        }
+
+        // Test adding a job
+        function testAddJob() {
+            const today = new Date().toISOString().split('T')[0];
+            let activityTimeline = localStorage.getItem('activityTimeline');
+            
+            if (!activityTimeline) {
+                activityTimeline = { jobs: [], internships: [], posts: [] };
+            } else {
+                activityTimeline = JSON.parse(activityTimeline);
+            }
+            
+            if (!activityTimeline.jobs) {
+                activityTimeline.jobs = [];
+            }
+            
+            const existing = activityTimeline.jobs.find(item => item.date === today);
+            if (existing) {
+                existing.count += 1;
+            } else {
+                activityTimeline.jobs.push({ date: today, count: 1 });
+            }
+            
+            activityTimeline.jobs.sort((a, b) => new Date(a.date) - new Date(b.date));
+            localStorage.setItem('activityTimeline', JSON.stringify(activityTimeline));
+            
+            document.getElementById('testResult').innerHTML = '<div class="success">✅ Job added successfully! Refresh to see changes.</div>';
+            setTimeout(showTimeline, 500);
+        }
+
+        // Test adding an internship
+        function testAddInternship() {
+            const today = new Date().toISOString().split('T')[0];
+            let activityTimeline = localStorage.getItem('activityTimeline');
+            
+            if (!activityTimeline) {
+                activityTimeline = { jobs: [], internships: [], posts: [] };
+            } else {
+                activityTimeline = JSON.parse(activityTimeline);
+            }
+            
+            if (!activityTimeline.internships) {
+                activityTimeline.internships = [];
+            }
+            
+            const existing = activityTimeline.internships.find(item => item.date === today);
+            if (existing) {
+                existing.count += 1;
+            } else {
+                activityTimeline.internships.push({ date: today, count: 1 });
+            }
+            
+            activityTimeline.internships.sort((a, b) => new Date(a.date) - new Date(b.date));
+            localStorage.setItem('activityTimeline', JSON.stringify(activityTimeline));
+            
+            document.getElementById('testResult').innerHTML = '<div class="success">✅ Internship added successfully! Refresh to see changes.</div>';
+            setTimeout(showTimeline, 500);
+        }
+
+        // Test adding a post
+        function testAddPost() {
+            const today = new Date().toISOString().split('T')[0];
+            let activityTimeline = localStorage.getItem('activityTimeline');
+            
+            if (!activityTimeline) {
+                activityTimeline = { jobs: [], internships: [], posts: [] };
+            } else {
+                activityTimeline = JSON.parse(activityTimeline);
+            }
+            
+            if (!activityTimeline.posts) {
+                activityTimeline.posts = [];
+            }
+            
+            const existing = activityTimeline.posts.find(item => item.date === today);
+            if (existing) {
+                existing.count += 1;
+            } else {
+                activityTimeline.posts.push({ date: today, count: 1 });
+            }
+            
+            activityTimeline.posts.sort((a, b) => new Date(a.date) - new Date(b.date));
+            localStorage.setItem('activityTimeline', JSON.stringify(activityTimeline));
+            
+            document.getElementById('testResult').innerHTML = '<div class="success">✅ Post added successfully! Refresh to see changes.</div>';
+            setTimeout(showTimeline, 500);
+        }
+
+        // Show all localStorage
+        function showAllStorage() {
+            const display = document.getElementById('allStorage');
+            const keys = Object.keys(localStorage);
+            
+            if (keys.length === 0) {
+                display.innerHTML = '<div class="error">❌ localStorage is empty!</div>';
+            } else {
+                let html = '<div class="success">✅ Found ' + keys.length + ' items</div>';
+                keys.forEach(key => {
+                    html += `<h4>${key}</h4><pre>${localStorage.getItem(key).substring(0, 500)}${localStorage.getItem(key).length > 500 ? '...' : ''}</pre>`;
+                });
+                display.innerHTML = html;
+            }
+        }
+
+        // Auto-load on page load
+        window.addEventListener('load', showTimeline);
+    </script>
+</body>
+</html>
